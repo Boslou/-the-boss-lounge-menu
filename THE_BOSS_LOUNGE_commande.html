@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE BOSS LOUNGE — Commande</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0b0b0b;color:#fff}
+header{padding:28px 18px;text-align:center;background:linear-gradient(135deg,#111,#252525);border-bottom:1px solid #b89445}
+h1{margin:0;color:#d6b15b;letter-spacing:2px}
+.subtitle{margin:8px 0 0;color:#ddd}
+.container{max-width:700px;margin:auto;padding:18px}
+.card{background:#151515;border:1px solid #333;border-radius:16px;padding:16px;margin-bottom:15px}
+label{display:block;margin:8px 0 6px;color:#d6b15b;font-weight:bold}
+input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #444;background:#222;color:#fff;font-size:16px}
+.category{margin-top:22px}
+.category h2{color:#d6b15b;font-size:20px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #292929}
+.item:last-child{border-bottom:0}
+.item-name{flex:1}.price{white-space:nowrap;color:#ddd}
+.qty{width:72px}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:#d6b15b;color:#111;font-weight:bold;font-size:17px;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.total{font-size:20px;text-align:right;margin:14px 0;color:#d6b15b;font-weight:bold}
+.small{font-size:13px;color:#aaa;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>THE BOSS LOUNGE</h1>
+  <p class="subtitle">Commande directe • WhatsApp</p>
+</header>
+
+<main class="container">
+  <div class="card">
+    <label for="table">🪑 Numéro de table</label>
+    <input id="table" type="text" placeholder="Ex. 5" required>
+  </div>
+
+  <div class="card">
+    <div class="category">
+      <h2>💨 Chicha</h2>
+      <div class="item"><span class="item-name">Chicha économique</span><span class="price">50 000</span><input class="qty" type="number" min="0" value="0" data-name="Chicha économique" data-price="50000"></div>
+      <div class="item"><span class="item-name">Chicha VIP Prime</span><span class="price">100 000</span><input class="qty" type="number" min="0" value="0" data-name="Chicha VIP Prime" data-price="100000"></div>
+    </div>
+
+    <div class="category">
+      <h2>🥤 Boissons</h2>
+      <div class="item"><span class="item-name">Coca Cola</span><span class="price">10 000</span><input class="qty" type="number" min="0" value="0" data-name="Coca Cola" data-price="10000"></div>
+      <div class="item"><span class="item-name">XXL</span><span class="price">10 000</span><input class="qty" type="number" min="0" value="0" data-name="XXL" data-price="10000"></div>
+      <div class="item"><span class="item-name">Incolac</span><span class="price">20 000</span><input class="qty" type="number" min="0" value="0" data-name="Incolac" data-price="20000"></div>
+      <div class="item"><span class="item-name">Red Bull</span><span class="price">25 000</span><input class="qty" type="number" min="0" value="0" data-name="Red Bull" data-price="25000"></div>
+      <div class="item"><span class="item-name">Eau</span><span class="price">5 000</span><input class="qty" type="number" min="0" value="0" data-name="Eau" data-price="5000"></div>
+    </div>
+
+    <div class="category">
+      <h2>🧃 Jus & Cocktails</h2>
+      <div class="item"><span class="item-name">Jus de fruit</span><span class="price">10 000</span><input class="qty" type="number" min="0" value="0" data-name="Jus de fruit" data-price="10000"></div>
+      <div class="item"><span class="item-name">Cocktail</span><span class="price">20 000</span><input class="qty" type="number" min="0" value="0" data-name="Cocktail" data-price="20000"></div>
+      <div class="item"><span class="item-name">Lait menthe</span><span class="price">15 000</span><input class="qty" type="number" min="0" value="0" data-name="Lait menthe" data-price="15000"></div>
+    </div>
+
+    <div class="category">
+      <h2>🍿 Extras</h2>
+      <div class="item"><span class="item-name">Popcorn</span><span class="price">5 000</span><input class="qty" type="number" min="0" value="0" data-name="Popcorn" data-price="5000"></div>
+      <div class="item"><span class="item-name">Glace</span><span class="price">5 000</span><input class="qty" type="number" min="0" value="0" data-name="Glace" data-price="5000"></div>
+    </div>
+
+    <label for="note">📝 Observation (facultatif)</label>
+    <textarea id="note" rows="3" placeholder="Ex. parfum mangue, sans glace..."></textarea>
+
+    <div class="total">Total : <span id="total">0</span> GNF</div>
+    <button onclick="sendOrder()">Commander sur WhatsApp</button>
+    <p class="small">Votre commande sera envoyée directement au WhatsApp de THE BOSS LOUNGE.</p>
+  </div>
+</main>
+
+<script>
+const format = n => new Intl.NumberFormat('fr-FR').format(n);
+const quantities = [...document.querySelectorAll('.qty')];
+
+function calculate(){
+  let total=0;
+  quantities.forEach(q=>total += (Number(q.value)||0) * Number(q.dataset.price));
+  document.getElementById('total').textContent=format(total);
+}
+quantities.forEach(q=>q.addEventListener('input',calculate));
+
+function sendOrder(){
+  const table=document.getElementById('table').value.trim();
+  if(!table){alert("Veuillez indiquer votre numéro de table.");return;}
+
+  const lines=[];
+  let total=0;
+  quantities.forEach(q=>{
+    const qty=Number(q.value)||0;
+    if(qty>0){
+      const price=Number(q.dataset.price);
+      lines.push(`• ${q.dataset.name} x${qty} = ${format(qty*price)} GNF`);
+      total += qty*price;
+    }
+  });
+
+  if(!lines.length){alert("Veuillez sélectionner au moins un produit.");return;}
+
+  const note=document.getElementById('note').value.trim();
+  let message=`Bonjour THE BOSS LOUNGE 👋%0A%0A🪑 Table : ${encodeURIComponent(table)}%0A%0A📋 Ma commande :%0A${encodeURIComponent(lines.join('\n'))}%0A%0A💰 Total : ${format(total)} GNF`;
+  if(note) message += `%0A%0A📝 Observation : ${encodeURIComponent(note)}`;
+
+  window.location.href=`https://wa.me/224626687022?text=${message}`;
+}
+</script>
+</body>
+</html>
